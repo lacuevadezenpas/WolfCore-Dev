@@ -35,14 +35,29 @@ está pensado para que alguien que empieza pueda usarlo sin pelear con archivos 
 
 - **Proyectos:** cree uno nuevo, clónelo de GitHub o use una carpeta que ya tenga. WolfCore Dev reconoce
   qué es, instala lo que le falta y le da su dirección `.test` con HTTPS. Si algo impide arrancarlo,
-  «Reparar todo» lo arregla en un clic, y desde el mismo proyecto cambia la versión de PHP, Node o Python.
+  «Reparar todo» lo arregla en un clic y le explica qué falló y qué hizo; desde el mismo proyecto cambia
+  la versión de PHP, Node o Python.
 
-- **Revisar mi proyecto:** lo recorre como un visitante, dice en palabras sencillas qué falla y arregla con
-  un clic lo que tiene una causa conocida. «Comprobar si abre» explica los errores 404, 500 y 502.
+- **Revisar proyecto:** un paraguas con tres pestañas. **Funcionamiento** lo recorre como un visitante y avisa
+  de páginas rotas y enlaces caídos (puede iniciar sesión antes y guardar capturas; no envía formularios ni
+  borra nada). **Seguridad** reúne los fallos conocidos y las **auditorías propias** que cada proyecto define en
+  archivos `.md`. **Recorridos** son pruebas que recorren el sitio como una persona (ir a una página, escribir,
+  pulsar, comprobar un texto), creadas a mano o **generadas con IA**; con **Probar con IA** describe en lenguaje
+  natural lo que quiere probar y la IA conduce el navegador paso a paso. «Comprobar si abre» explica los errores
+  404, 500 y 502.
+
+- **Auditar seguridad:** busca fallos de seguridad conocidos en el proyecto y le da un informe ordenado por
+  gravedad, con dónde está cada cosa y cómo arreglarla. Solo lee: revisa el código (inyección de SQL, secretos
+  escritos en el código, `.env` versionado, depuración activa, CORS abierto…) y, si lo deja, hace sondas de solo
+  lectura al sitio local (archivos expuestos, listados de carpetas, cabeceras y cookies de seguridad). Nunca
+  ejecuta nada, nunca toca su base de datos y nunca sale de su equipo. Guarda capturas como evidencia, que puede
+  borrar, y copia el informe.
 
 - **Editar con IA:** pida un cambio con sus palabras y vea en rojo lo que se quita y en verde lo que se pone,
-  con el proyecto funcionando al lado. Usted acepta o rechaza; nada se escribe antes. Con la IA de su equipo,
-  sus claves de la nube o su suscripción.
+  con el proyecto funcionando al lado. Revise cambio a cambio (Anterior, Siguiente, Ctrl+Z y Ctrl+Y) y acepte
+  o rechace cada uno; nada se escribe antes. Deje un **comentario** en cualquier cambio («usa una constante
+  aquí») y la IA lo corrige con su siguiente mensaje, como en Antigravity. Con el **Modo aprender**, cada cambio
+  explica qué hace y por qué. Con la IA de su equipo, sus claves de la nube o su suscripción.
 
 - **GitHub en cada proyecto:** avisa si hay cambios por traer; guardar, subir, traer, deshacer cambios y seguir
   la actividad sin consolas. La IA (local, de la nube o de su suscripción) le sugiere el mensaje de cada cambio.
@@ -56,6 +71,12 @@ está pensado para que alguien que empieza pueda usarlo sin pelear con archivos 
   Python y más, descargados de sus fuentes oficiales y comprobados antes de usarlos.
 
 - **Bases de datos:** crear, respaldar, restaurar e importar, y ver a qué proyecto pertenece cada una.
+
+- **Explorador de datos:** vea las tablas de MySQL, MariaDB y PostgreSQL y recorra las filas con filtros, sin salir
+  de WolfCore Dev. En **solo lectura** por defecto (el servidor rechaza cualquier escritura); con el interruptor de
+  escritura, una sentencia que cambie datos pide confirmación en una ventana del sistema que dice cuántas filas
+  afecta. Un bloque **«Herramientas para ver sus datos»** reúne el Explorador, **pgAdmin** (viene dentro de
+  PostgreSQL), **DBeaver**, phpMyAdmin y Adminer, cada uno con Instalar, Abrir o Reparar.
 
 - **Copias de seguridad:** de sus proyectos, bases y ajustes, cifradas si quiere, en una carpeta, directamente
   en Google Drive, OneDrive, Dropbox, MEGA, pCloud o Box con su cuenta, o en un almacenamiento S3.
@@ -72,7 +93,25 @@ está pensado para que alguien que empieza pueda usarlo sin pelear con archivos 
   asistente, responde dudas y ayuda cuando algo falla. Habilidades (`SKILL.md`), reglas por proyecto y contexto
   compartido para que responda con método.
 
-- **55 herramientas:** editor de código, cliente HTTP, editor de PDF, conversor de documentos, texto a voz,
+- **Crear imágenes:** genere imágenes con IA desde la herramienta o pidiéndoselas al Chat: Gemini (Nano Banana) y
+  OpenAI con su clave, Stable Diffusion WebUI y ComfyUI en su propio equipo, o un modelo de Ollama que sepa de
+  imágenes. Con galería, historial y la clave guardada cifrada; la primera vez que usa un proveedor de nube pide
+  confirmar el aviso.
+
+- **Traducir y explicar:** en el editor de código, los registros, los errores y los terminales, un botón pide a la
+  IA una explicación en lenguaje llano y en su idioma de lo que está mirando.
+
+- **Revisar archivo:** arrastre un archivo y sepa si está limpio, es sospechoso o es malicioso, con el
+  antivirus de su equipo, VirusTotal (con su clave gratuita de uso personal; solo se envía la huella) y señales de
+  engaño como «factura.pdf.exe».
+  Le explica qué tipo de amenaza es y le propone mandarlo a la papelera o comprobar si es un falso positivo.
+
+- **Crear scripts:** .ps1, .bat y .cmd para Windows, .sh para Linux y .command para macOS, desde plantillas
+  (copia diaria de una base, datos de prueba, auditoría estilo Red Hat…), desde sus propias plantillas
+  (que puede importar y exportar) o escritos por la IA. Una consola de prueba simulada muestra lo que haría el
+  script sin ejecutar nada. En Windows los convierte en un .exe con su icono.
+
+- **57 herramientas:** editor de código, cliente HTTP, editor de PDF, conversor de documentos, texto a voz,
   portapapeles con historial cifrado (también imágenes), grabador de voz con ecualizador, grabador de terminal con enlaces de asciinema, captura y grabación de
   pantalla, uso del disco, agenda y más.
 
@@ -99,6 +138,26 @@ está pensado para que alguien que empieza pueda usarlo sin pelear con archivos 
 | Editar con IA: aceptar o rechazar cada cambio |
 | --------------------------------------------- |
 | ![Editar con IA](docs/capturas/editar-ia.png) |
+
+| Revisar archivo: ¿es seguro abrirlo?                  | Crear scripts con plantillas o con IA             |
+| ----------------------------------------------------- | ------------------------------------------------- |
+| ![Revisar archivo](docs/capturas/revisar-archivo.png) | ![Crear scripts](docs/capturas/crear-scripts.png) |
+
+| Auditar seguridad: informe por gravedad                  |
+| -------------------------------------------------------- |
+| ![Auditar seguridad](docs/capturas/auditar-proyecto.png) |
+
+| Revisar proyecto: Funcionamiento, Seguridad y Recorridos | Recorridos: pruebas que recorren el sitio   |
+| -------------------------------------------------------- | ------------------------------------------- |
+| ![Revisar proyecto](docs/capturas/revisar-proyecto.png)  | ![Recorridos](docs/capturas/recorridos.png) |
+
+| Explorador de datos: ver y consultar en solo lectura       | Crear imágenes con IA                               |
+| ---------------------------------------------------------- | --------------------------------------------------- |
+| ![Explorador de datos](docs/capturas/explorador-datos.png) | ![Crear imágenes](docs/capturas/crear-imagenes.png) |
+
+| Traducir y explicar en el editor, los registros y las terminales |
+| ---------------------------------------------------------------- |
+| ![Traducir y explicar](docs/capturas/traducir-explicar.png)      |
 
 | Crear un tema propio              | Tema claro                                       |
 | --------------------------------- | ------------------------------------------------ |
